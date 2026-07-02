@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Εγγραφή - UniHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .register-card {
+            border: none;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 100%;
+        }
+        .btn-modern {
+            border-radius: 50px;
+            font-weight: 600;
+            padding: 10px;
+        }
+        /* Μορφοποίηση των default Django fields για να ταιριάζουν με το Bootstrap */
+        .register-card ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        .register-card input[type="text"], 
+        .register-card input[type="password"] {
+            display: block;
+            width: 100%;
+            padding: 0.375rem 0.75rem;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+            color: #212529;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+            transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+            margin-bottom: 15px;
+        }
+        .register-card label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #495057;
+            margin-bottom: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center py-5">
+
+<div class="card register-card shadow-lg p-4 bg-white my-4">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">🎓 UniHub</h2>
+        <p class="text-muted">Δημιουργήστε λογαριασμό για να έχετε πρόσβαση στην πλατφόρμα</p>
+    </div>
+
+    <!-- ΦΟΡΜΑ ΕΓΓΡΑΦΗΣ -->
+    <form method="POST" action="{% url 'hub:signup' %}">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div class="alert alert-danger py-2 small" role="alert">
+                <strong>Διορθώστε τα παρακάτω σφάλματα:</strong>
+                <ul class="mb-0 mt-1 text-danger fw-medium" style="list-style: disc; padding-left: 20px;">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <!-- Εμφάνιση των πεδίων του Django UserCreationForm -->
+        <div class="mb-3">
+            {{ form.as_p }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-modern w-100 mb-3 shadow-sm mt-3">Δημιουργία Λογαριασμού ✨</button>
+    </form>
+
+    <div class="text-center mt-2 border-top pt-3">
+        <p class="text-muted small mb-1">Έχετε ήδη λογαριασμό;</p>
+        <a href="{% url 'hub:login' %}" class="fw-bold text-decoration-none">Συνδεθείτε εδώ</a>
+    </div>
+    
+    <div class="text-center mt-2">
+        <a href="{% url 'hub:index' %}" class="text-secondary small text-decoration-none">⬅️ Επιστροφή στην Αρχική</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

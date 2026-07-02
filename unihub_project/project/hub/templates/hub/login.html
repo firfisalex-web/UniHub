@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σύνδεση - UniHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-card {
+            border: none;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+        }
+        .btn-modern {
+            border-radius: 50px;
+            font-weight: 600;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center">
+
+<div class="card login-card shadow-lg p-4 bg-white">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-primary">🎓 UniHub</h2>
+        <p class="text-muted">Συνδεθείτε για να διαχειριστείτε το υλικό σας</p>
+    </div>
+
+    <!-- ΦΟΡΜΑ ΣΥΝΔΕΣΗΣ -->
+    <form method="POST" action="{% url 'hub:login' %}">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div class="alert alert-danger py-2 small text-center" role="alert">
+                Λανθασμένο όνομα χρήστη ή κωδικός πρόσβασης.
+            </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label for="id_username" class="form-label fw-semibold small text-secondary">Όνομα Χρήστη</label>
+            <input type="text" name="username" id="id_username" class="form-control" placeholder="Εισάγετε το username σας" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="id_password" class="form-label fw-semibold small text-secondary">Κωδικός Πρόσβασης</label>
+            <input type="password" name="password" id="id_password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-modern w-100 mb-3 shadow-sm">Είσοδος ✨</button>
+    </form>
+
+    <div class="text-center mt-3 border-top pt-3">
+        <p class="text-muted small mb-1">Δεν έχετε λογαριασμό ακόμη;</p>
+        <a href="{% url 'hub:signup' %}" class="fw-bold text-decoration-none">Κάνε Εγγραφή εδώ</a>
+    </div>
+    
+    <div class="text-center mt-2">
+        <a href="{% url 'hub:index' %}" class="text-secondary small text-decoration-none">⬅️ Επιστροφή στην Αρχική</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
