@@ -93,7 +93,11 @@
 <img width="865" height="397" alt="image" src="https://github.com/user-attachments/assets/e4796845-9ed4-44bf-82a0-d2c391ee99ce" />
 <img width="865" height="393" alt="image" src="https://github.com/user-attachments/assets/d3cca3e8-f01a-436f-be8a-3b21039eb052" />
 
-
+### 7. Διαχείριση Συστήματος (Admin Panel)
+*   **Περιγραφή:** Το προστατευμένο περιβάλλον διαχείρισης (backend) της εφαρμογής, προσβάσιμο αποκλειστικά από διαχειριστές (superusers).
+*   **Λειτουργία:** Παρέχει πλήρη έλεγχο στη βάση δεδομένων, επιτρέποντας την εύκολη προσθήκη, τροποποίηση και διαγραφή Τμημάτων, Μαθημάτων, Υλικού (Documents) και Χρηστών.
+*   **URL:** `GET /admin/`
+<img width="1861" height="909" alt="image" src="https://github.com/user-attachments/assets/9f10f0e6-2236-43d7-979b-9b3f50a14cca" />
 
 ---
 
